@@ -52,14 +52,29 @@ This starts n8n on http://localhost:5678 with the Algolia node loaded and hot-re
 
 ### Production Installation
 
+Once published to npm, users can install this node in three ways:
+
+#### Option 1: GUI Installation (Recommended)
+
+1. In n8n, go to **Settings** → **Community Nodes**
+2. Click **Install a Community Node**
+3. Enter `n8n-nodes-algolia`
+4. Click **Install**
+5. Restart n8n
+
+#### Option 2: Command Line (Global)
+
 ```bash
-npm publish
+npm install -g n8n-nodes-algolia
+n8n start
 ```
 
-Then in n8n:
+#### Option 3: Manual Installation
+
 ```bash
-cd ~/.n8n
+cd ~/.n8n/custom
 npm install n8n-nodes-algolia
+# Restart n8n
 ```
 
 ## Credentials
