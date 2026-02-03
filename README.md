@@ -84,14 +84,22 @@ npm install n8n-nodes-algolia
 The node requires the following credentials:
 
 1. **Application ID**: Your Algolia Application ID
-2. **API Key**: Your Algolia API Key (Admin API Key or Search-only API Key depending on operations)
+2. **API Key**: Your Algolia API Key
+
+#### Security Best Practice
+
+**Always use an API key with ACLs (Access Control Lists) strictly aligned with your project's needs.**
+
+For this node (Search operation only):
+- ✅ **Recommended**: Use a **Search-only API Key** or create a custom API key with only `search` permission
+- ❌ **Not recommended**: Avoid using the Admin API Key in production workflows
 
 #### How to get your credentials:
 
 1. Log in to your [Algolia Dashboard](https://www.algolia.com/dashboard)
 2. Go to **Settings** → **API Keys**
 3. Copy your **Application ID**
-4. Use the **Admin API Key** for all operations or **Search-only API Key** for search only
+4. Use the **Search-only API Key** or create a custom key with minimal required permissions
 
 #### Configure credentials in n8n:
 
