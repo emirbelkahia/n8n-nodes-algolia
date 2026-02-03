@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-algolia.algolia",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://www.algolia.com/doc/guides/security/api-keys/"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://www.algolia.com/doc/api-reference/search-api-parameters/"
+			}
+		]
+	}
+}

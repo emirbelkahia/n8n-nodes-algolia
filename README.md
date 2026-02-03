@@ -1,247 +1,286 @@
-![Banner image](https://user-images.githubusercontent.com/10284570/173569848-c624317f-42b1-45a6-ab09-f0ea3c247648.png)
+# n8n-nodes-algolia
 
-# n8n-nodes-starter
+An n8n community node to interact with Algolia's Search API directly from your n8n workflows.
 
-This starter repository helps you build custom integrations for [n8n](https://n8n.io). It includes example nodes, credentials, the node linter, and all the tooling you need to get started.
+![Algolia Node in n8n](docs/screenshot.png)
 
-## Quick Start
+[![npm version](https://badge.fury.io/js/n8n-nodes-algolia.svg)](https://www.npmjs.com/package/n8n-nodes-algolia)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-> [!TIP]
-> **New to building n8n nodes?** The fastest way to get started is with `npm create @n8n/node`. This command scaffolds a complete node package for you using the [@n8n/node-cli](https://www.npmjs.com/package/@n8n/node-cli).
+## Table of Contents
 
-**To create a new node package from scratch:**
+- [Installation](#installation)
+- [Credentials](#credentials)
+- [Operations](#operations)
+- [Development](#development)
+- [Limitations](#limitations)
+- [Resources](#resources)
+- [Contributing](#contributing)
 
+## Installation
+
+### Prerequisites
+
+- Node.js v22 or higher
+- npm
+- n8n installed globally (`npm install n8n -g`)
+
+### Development Installation
+
+1. **Clone the repository**:
 ```bash
-npm create @n8n/node
+git clone https://github.com/emirbelkahia/n8n-nodes-algolia.git
+cd n8n-nodes-algolia
 ```
 
-**Already using this starter? Start developing with:**
-
-```bash
-npm run dev
-```
-
-This starts n8n with your nodes loaded and hot reload enabled.
-
-## What's Included
-
-This starter repository includes two example nodes to learn from:
-
-- **[Example Node](nodes/Example/)** - A simple starter node that shows the basic structure with a custom `execute` method
-- **[GitHub Issues Node](nodes/GithubIssues/)** - A complete, production-ready example built using the **declarative style**:
-  - **Low-code approach** - Define operations declaratively without writing request logic
-  - Multiple resources (Issues, Comments)
-  - Multiple operations (Get, Get All, Create)
-  - Two authentication methods (OAuth2 and Personal Access Token)
-  - List search functionality for dynamic dropdowns
-  - Proper error handling and typing
-  - Ideal for HTTP API-based integrations
-
-> [!TIP]
-> The declarative/low-code style (used in GitHub Issues) is the recommended approach for building nodes that interact with HTTP APIs. It significantly reduces boilerplate code and handles requests automatically.
-
-Browse these examples to understand both approaches, then modify them or create your own.
-
-## Finding Inspiration
-
-Looking for more examples? Check out these resources:
-
-- **[npm Community Nodes](https://www.npmjs.com/search?q=keywords:n8n-community-node-package)** - Browse thousands of community-built nodes on npm using the `n8n-community-node-package` tag
-- **[n8n Built-in Nodes](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/nodes)** - Study the source code of n8n's official nodes for production-ready patterns and best practices
-- **[n8n Credentials](https://github.com/n8n-io/n8n/tree/master/packages/nodes-base/credentials)** - See how authentication is implemented for various services
-
-These are excellent resources to understand how to structure your nodes, handle different API patterns, and implement advanced features.
-
-## Prerequisites
-
-Before you begin, install the following on your development machine:
-
-### Required
-
-- **[Node.js](https://nodejs.org/)** (v22 or higher) and npm
-  - Linux/Mac/WSL: Install via [nvm](https://github.com/nvm-sh/nvm)
-  - Windows: Follow [Microsoft's NodeJS guide](https://learn.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows)
-- **[git](https://git-scm.com/downloads)**
-
-### Recommended
-
-- Follow n8n's [development environment setup guide](https://docs.n8n.io/integrations/creating-nodes/build/node-development-environment/)
-
-> [!NOTE]
-> The `@n8n/node-cli` is included as a dev dependency and will be installed automatically when you run `npm install`. The CLI includes n8n for local development, so you don't need to install n8n globally.
-
-## Getting Started with this Starter
-
-Follow these steps to create your own n8n community node package:
-
-### 1. Create Your Repository
-
-[Generate a new repository](https://github.com/n8n-io/n8n-nodes-starter/generate) from this template, then clone it:
-
-```bash
-git clone https://github.com/<your-organization>/<your-repo-name>.git
-cd <your-repo-name>
-```
-
-### 2. Install Dependencies
-
+2. **Install dependencies**:
 ```bash
 npm install
 ```
 
-This installs all required dependencies including the `@n8n/node-cli`.
-
-### 3. Explore the Examples
-
-Browse the example nodes in [nodes/](nodes/) and [credentials/](credentials/) to understand the structure:
-
-- Start with [nodes/Example/](nodes/Example/) for a basic node
-- Study [nodes/GithubIssues/](nodes/GithubIssues/) for a real-world implementation
-
-### 4. Build Your Node
-
-Edit the example nodes to fit your use case, or create new node files by copying the structure from [nodes/Example/](nodes/Example/).
-
-> [!TIP]
-> If you want to scaffold a completely new node package, use `npm create @n8n/node` to start fresh with the CLI's interactive generator.
-
-### 5. Configure Your Package
-
-Update `package.json` with your details:
-
-- `name` - Your package name (must start with `n8n-nodes-`)
-- `author` - Your name and email
-- `repository` - Your repository URL
-- `description` - What your node does
-
-Make sure your node is registered in the `n8n.nodes` array.
-
-### 6. Develop and Test Locally
-
-Start n8n with your node loaded:
-
-```bash
-npm run dev
-```
-
-This command runs `n8n-node dev` which:
-
-- Builds your node with watch mode
-- Starts n8n with your node available
-- Automatically rebuilds when you make changes
-- Opens n8n in your browser (usually http://localhost:5678)
-
-You can now test your node in n8n workflows!
-
-> [!NOTE]
-> Learn more about CLI commands in the [@n8n/node-cli documentation](https://www.npmjs.com/package/@n8n/node-cli).
-
-### 7. Lint Your Code
-
-Check for errors:
-
-```bash
-npm run lint
-```
-
-Auto-fix issues when possible:
-
-```bash
-npm run lint:fix
-```
-
-### 8. Build for Production
-
-When ready to publish:
-
+3. **Build the project**:
 ```bash
 npm run build
 ```
 
-This compiles your TypeScript code to the `dist/` folder.
+4. **Launch in development mode**:
+```bash
+npm run dev
+```
 
-### 9. Prepare for Publishing
+This starts n8n on http://localhost:5678 with the Algolia node loaded and hot-reload enabled.
 
-Before publishing:
-
-1. **Update documentation**: Replace this README with your node's documentation. Use [README_TEMPLATE.md](README_TEMPLATE.md) as a starting point.
-2. **Update the LICENSE**: Add your details to the [LICENSE](LICENSE.md) file.
-3. **Test thoroughly**: Ensure your node works in different scenarios.
-
-### 10. Publish to npm
-
-Publish your package to make it available to the n8n community:
+### Production Installation
 
 ```bash
 npm publish
 ```
 
-Learn more about [publishing to npm](https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry).
+Then in n8n:
+```bash
+cd ~/.n8n
+npm install n8n-nodes-algolia
+```
 
-### 11. Submit for Verification (Optional)
+## Credentials
 
-Get your node verified for n8n Cloud:
+### Setting up Algolia Credentials
 
-1. Ensure your node meets the [requirements](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/):
-   - Uses MIT license ✅ (included in this starter)
-   - No external package dependencies
-   - Follows n8n's design guidelines
-   - Passes quality and security review
+The node requires the following credentials:
 
-2. Submit through the [n8n Creator Portal](https://creators.n8n.io/nodes)
+1. **Application ID**: Your Algolia Application ID
+2. **API Key**: Your Algolia API Key (Admin API Key or Search-only API Key depending on operations)
 
-**Benefits of verification:**
+#### How to get your credentials:
 
-- Available directly in n8n Cloud
-- Discoverable in the n8n nodes panel
-- Verified badge for quality assurance
-- Increased visibility in the n8n community
+1. Log in to your [Algolia Dashboard](https://www.algolia.com/dashboard)
+2. Go to **Settings** → **API Keys**
+3. Copy your **Application ID**
+4. Use the **Admin API Key** for all operations or **Search-only API Key** for search only
 
-## Available Scripts
+#### Configure credentials in n8n:
 
-This starter includes several npm scripts to streamline development:
+1. In n8n, go to **Credentials** → **New**
+2. Search for **Algolia API**
+3. Enter your Application ID and API Key
+4. Click **Create**
 
-| Script                | Description                                                      |
-| --------------------- | ---------------------------------------------------------------- |
-| `npm run dev`         | Start n8n with your node and watch for changes (runs `n8n-node dev`) |
-| `npm run build`       | Compile TypeScript to JavaScript for production (runs `n8n-node build`) |
-| `npm run build:watch` | Build in watch mode (auto-rebuild on changes)                    |
-| `npm run lint`        | Check your code for errors and style issues (runs `n8n-node lint`) |
-| `npm run lint:fix`    | Automatically fix linting issues when possible (runs `n8n-node lint --fix`) |
-| `npm run release`     | Create a new release (runs `n8n-node release`)                   |
+## Operations
 
-> [!TIP]
-> These scripts use the [@n8n/node-cli](https://www.npmjs.com/package/@n8n/node-cli) under the hood. You can also run CLI commands directly, e.g., `npx n8n-node dev`.
+### Search
+
+Perform a search query on an Algolia index.
+
+#### Required Parameters:
+- **Index Name**: The name of the index to search
+
+#### Optional Parameters:
+- **Query**: The search query text (can be empty to retrieve all results)
+- **Hits Per Page**: Number of results per page (default: 20)
+- **Page**: Page number (starts at 0)
+- **Attributes to Retrieve**: Comma-separated list of attributes to retrieve
+- **Filters**: Algolia filter expression
+
+#### Usage Examples:
+
+```javascript
+// Simple search
+Index Name: "products"
+Query: "laptop"
+
+// Search with filters
+Index Name: "products"
+Query: "laptop"
+Filters: "price < 1000 AND brand:Apple"
+Hits Per Page: 10
+
+// Retrieve all products from a category
+Index Name: "products"
+Query: ""
+Filters: "category:electronics"
+Attributes to Retrieve: "name,price,image"
+```
+
+#### Response Format:
+
+The node returns each result (hit) as a separate item in the n8n workflow. Each item contains all attributes of the Algolia object.
+
+## Development
+
+### Project Structure
+
+```
+n8n-nodes-algolia/
+├── credentials/
+│   └── AlgoliaApi.credentials.ts    # Credentials definition
+├── nodes/
+│   └── Algolia/
+│       ├── Algolia.node.ts          # Node logic
+│       └── Algolia.node.json        # Node metadata
+├── icons/
+│   └── algolia.svg                  # Node icon
+├── dist/                            # Compiled files (generated)
+├── package.json                     # npm configuration
+└── tsconfig.json                    # TypeScript configuration
+```
+
+### Available Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Launch n8n in development mode with hot-reload |
+| `npm run build` | Compile TypeScript to JavaScript |
+| `npm run build:watch` | Compile in watch mode |
+| `npm run lint` | Check code with n8n linter |
+| `npm run lint:fix` | Automatically fix linting issues |
+
+### Development Workflow
+
+1. **Modify the code** in `nodes/Algolia/Algolia.node.ts` or `credentials/AlgoliaApi.credentials.ts`
+2. Code is **automatically recompiled** (if `npm run dev` is running)
+3. **Refresh the browser** (F5) to see changes in n8n
+4. **Test** the node in a workflow
+
+## Technical Architecture
+
+### Implementation Approach
+
+This node uses n8n's **programmatic approach** rather than the declarative approach for more control over execution logic.
+
+### Why No External Dependencies?
+
+The node **does not use the Algolia SDK** (`algoliasearch`) but makes direct HTTP calls via `this.helpers.httpRequest` for the following reasons:
+
+1. **n8n Cloud Compatibility**: n8n Cloud doesn't allow community nodes with external npm dependencies for security reasons
+2. **Package Size**: Reduces final package size
+3. **Simplicity**: Algolia's REST API is straightforward and well-documented
+
+### Communication with Algolia API
+
+All requests use:
+- **URL**: `https://{appId}-dsn.algolia.net/1/...`
+- **Headers**:
+  - `X-Algolia-Application-Id`: Application ID
+  - `X-Algolia-API-Key`: API Key
+  - `Content-Type`: application/json
+
+## Limitations
+
+### Current Limitations
+
+1. **Single Operation**: Currently only the Search operation is implemented
+2. **No Advanced Management**:
+   - No Rules management
+   - No Synonyms management
+   - No Replicas management
+3. **No Batch Operations**: Batch operations are not yet supported
+
+### n8n Cloud Compatibility
+
+If you wish to publish this node on n8n Cloud:
+
+- ✅ **Compatible**: No external npm dependencies
+- ✅ **Compatible**: Uses only `this.helpers.httpRequest`
+- ⚠️ **To verify**: Icon must be in the correct format
+- ⚠️ **To verify**: Linter must pass without errors
+
+### Roadmap
+
+Operations planned for future versions:
+
+- [ ] **Object Operations**: Add, Update, Partial Update, Delete, Get, Batch
+- [ ] **Index Operations**: List, Create, Delete, Clear, Copy, Move
+- [ ] **Settings Operations**: Get Settings, Set Settings
+- [ ] **Synonyms**: Manage synonyms
+- [ ] **Rules**: Manage rules
+- [ ] **API Keys**: List, Create, Update, Delete API keys
 
 ## Troubleshooting
 
-### My node doesn't appear in n8n
+### Node doesn't appear in n8n
 
-1. Make sure you ran `npm install` to install dependencies
-2. Check that your node is listed in `package.json` under `n8n.nodes`
-3. Restart the dev server with `npm run dev`
-4. Check the console for any error messages
+1. Check that `npm run dev` is running
+2. Verify the build succeeded (`npm run build`)
+3. Refresh the browser page (F5)
+4. Check the console for errors
 
-### Linting errors
+### Credentials error
 
-Run `npm run lint:fix` to automatically fix most common issues. For remaining errors, check the [n8n node development guidelines](https://docs.n8n.io/integrations/creating-nodes/).
+1. Verify you created the Algolia credentials in n8n
+2. Check that Application ID and API Key are correct
+3. Verify the API Key has necessary permissions
 
-### TypeScript errors
+### Search error
 
-Make sure you're using Node.js v22 or higher and have run `npm install` to get all type definitions.
+1. Check that the index exists in Algolia
+2. Verify the index name (case-sensitive)
+3. Check filters (Algolia syntax)
+4. Consult n8n logs for more details
 
 ## Resources
 
-- **[n8n Node Documentation](https://docs.n8n.io/integrations/creating-nodes/)** - Complete guide to building nodes
-- **[n8n Community Forum](https://community.n8n.io/)** - Get help and share your nodes
-- **[@n8n/node-cli Documentation](https://www.npmjs.com/package/@n8n/node-cli)** - CLI tool reference
-- **[n8n Creator Portal](https://creators.n8n.io/nodes)** - Submit your node for verification
-- **[Submit Community Nodes Guide](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/)** - Verification requirements and process
+### Algolia Documentation
+- [Algolia REST API](https://www.algolia.com/doc/rest-api/search/)
+- [Search API Parameters](https://www.algolia.com/doc/api-reference/search-api-parameters/)
+- [Filtering](https://www.algolia.com/doc/guides/managing-results/refine-results/filtering/)
+- [API Keys](https://www.algolia.com/doc/guides/security/api-keys/)
+
+### n8n Documentation
+- [Creating Nodes](https://docs.n8n.io/integrations/creating-nodes/)
+- [Node Development Environment](https://docs.n8n.io/integrations/creating-nodes/build/node-development-environment/)
+- [Testing Nodes](https://docs.n8n.io/integrations/creating-nodes/test/)
+- [Publishing Community Nodes](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/)
+
+### Tools
+- [@n8n/node-cli](https://www.npmjs.com/package/@n8n/node-cli) - CLI for developing n8n nodes
+- [n8n Creator Portal](https://creators.n8n.io/nodes) - Submit your node for review
 
 ## Contributing
 
-Have suggestions for improving this starter? [Open an issue](https://github.com/n8n-io/n8n-nodes-starter/issues) or submit a pull request!
+Contributions are welcome! To contribute:
+
+1. Fork the repository
+2. Create a branch for your feature (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## License
 
-[MIT](https://github.com/n8n-io/n8n-nodes-starter/blob/master/LICENSE.md)
+[MIT](LICENSE.md)
+
+## Author
+
+**Emir Belkahia**
+Customer Success Manager @ Algolia
+
+- Website: [emirbelkahia.com](https://emirbelkahia.com)
+- LinkedIn: [linkedin.com/in/emirbelkahia](https://linkedin.com/in/emirbelkahia)
+- GitHub: [@emirbelkahia](https://github.com/emirbelkahia)
+
+## Support
+
+For questions or issues:
+- Open an [issue](https://github.com/emirbelkahia/n8n-nodes-algolia/issues)
+- Consult the [n8n documentation](https://docs.n8n.io/)
+- Join the [n8n community](https://community.n8n.io/)
